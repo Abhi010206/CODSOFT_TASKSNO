@@ -1,0 +1,8 @@
+{
+  "name": "Cloud File Storage System",
+  "description": "A secure cloud-based application for uploading, organizing, and sharing files, supporting AWS S3 and secure local storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
