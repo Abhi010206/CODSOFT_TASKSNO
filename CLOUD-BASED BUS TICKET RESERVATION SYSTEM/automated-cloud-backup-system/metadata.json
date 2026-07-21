@@ -1,0 +1,6 @@
+{
+  "name": "Automated Cloud Backup System",
+  "description": "An enterprise-grade Cloud Backup & Restore SaaS dashboard featuring active storage optimization, compression analytics, security compliance checkers, and file restoration vaults.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
