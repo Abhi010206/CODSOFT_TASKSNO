@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information, roles, and basic details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt"]
+    },
+    "StudentProfile": {
+      "title": "Student Profile",
+      "description": "Comprehensive student profile including enrollment details and personal info.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "phone": { "type": "string" },
+        "guardianName": { "type": "string" },
+        "guardianPhone": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["studentId", "name", "email", "rollNumber", "createdAt"]
+    },
+    "Course": {
+      "title": "Course Details",
+      "description": "Details of academic courses taught in the school.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["courseId", "code", "name", "teacherId", "teacherName", "createdAt"]
+    },
+    "Attendance": {
+      "title": "Attendance Record",
+      "description": "Daily attendance marking for a student in a specific course.",
+      "type": "object",
+      "properties": {
+        "attendanceId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseName": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "excused"] },
+        "markedBy": { "type": "string" },
+        "markedByName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["attendanceId", "studentId", "courseId", "date", "status", "markedBy", "createdAt"]
+    },
+    "Grade": {
+      "title": "Grade Record",
+      "description": "Academic assessment grades for a student in a course.",
+      "type": "object",
+      "properties": {
+        "gradeId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseName": { "type": "string" },
+        "assignmentName": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "grade": { "type": "string" },
+        "remarks": { "type": "string" },
+        "gradedBy": { "type": "string" },
+        "gradedByName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["gradeId", "studentId", "courseId", "assignmentName", "score", "maxScore", "gradedBy", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin Permission",
+      "description": "Admin security marker document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile store."
+    },
+    "students/{studentId}": {
+      "schema": "StudentProfile",
+      "description": "Student roster profile store."
+    },
+    "courses/{courseId}": {
+      "schema": "Course",
+      "description": "Course database."
+    },
+    "attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Attendance history database."
+    },
+    "grades/{gradeId}": {
+      "schema": "Grade",
+      "description": "Student marks and assessments history."
+    },
+    "admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Administrator allowlist document matching the user's UID."
+    }
+  }
+}

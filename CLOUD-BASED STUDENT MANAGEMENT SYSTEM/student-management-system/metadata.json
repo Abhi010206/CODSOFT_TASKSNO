@@ -1,0 +1,6 @@
+{
+  "name": "Student Management System",
+  "description": "A secure cloud-hosted Student Management System with attendance tracking, grades management, and AI-powered performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
